@@ -20,9 +20,9 @@ def save_contacts(contacts):
     try:
         with open(DATA_FILE, "w") as file:
             json.dump(contacts, file, indent=4)
-        print("\n✅ Contacts saved successfully!")
+        print("\n Contacts saved successfully!")
     except Exception as e:
-        print(f"\n❌ Error saving data to file: {e}")
+        print(f"\n Error saving data to file: {e}")
 
 def add_contact(contacts):
     """Adds a new contact profile to the database."""
@@ -30,12 +30,12 @@ def add_contact(contacts):
     name = input("Enter Contact Name: ").strip()
     
     if not name:
-        print("❌ Error: Name cannot be blank!")
+        print("Error: Name cannot be blank!")
         return
 
     # Case-insensitive duplicate check
     if name.lower() in [key.lower() for key in contacts.keys()]:
-        print(f"⚠️ Warning: A contact named '{name}' already exists.")
+        print(f" Warning: A contact named '{name}' already exists.")
         return
 
     phone = input("Enter Phone Number: ").strip()
@@ -56,7 +56,7 @@ def search_contact(contacts):
     query = input("Enter name search keyword: ").strip().lower()
 
     if not query:
-        print("❌ Error: Search term cannot be empty!")
+        print(" Error: Search term cannot be empty!")
         return
 
     match_found = False
@@ -108,10 +108,10 @@ def main():
         elif choice == "3":
             display_all_contacts(contacts)
         elif choice == "4":
-            print("\n👋 System closed. Happy coding!")
+            print("\n System closed. Happy coding!")
             break
         else:
-            print("❌ Invalid input! Please choose numbers 1, 2, 3, or 4.")
+            print(" Invalid input! Please choose numbers 1, 2, 3, or 4.")
 
-if __name__ == "main":
+if __name__ == "__main__":
     main()
